@@ -23,6 +23,10 @@
             }
         }
     </script>
+    <!-- Firebase SDK (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <!-- FontAwesome İkonları -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Chart.js Grafikler -->
@@ -57,13 +61,12 @@
                 <p class="text-slate-400 text-sm mt-1.5">Geleceğin Finans ve Bütçe Takip Sistemi</p>
             </div>
 
-            <!-- Kullanıcı Ayarlama Bilgilendirme ve Özel Bilgi Değiştirme -->
             <div class="mb-6 p-4 rounded-2xl bg-indigo-950/40 border border-indigo-500/20 text-xs text-indigo-300 relative z-10">
                 <div class="flex items-center justify-between mb-2">
                     <span class="font-bold flex items-center"><i class="fa-solid fa-shield-halved mr-1.5 text-indigo-400"></i> Giriş Bilgileri</span>
                     <button type="button" onclick="toggleEditCredentials()" class="text-indigo-400 hover:text-indigo-300 font-semibold underline cursor-pointer">Değiştir</button>
                 </div>
-                <p class="text-slate-400 text-[11px]">Kullanıcı adı ve şifren otomatik doldurulur. Dilersen değiştirebilirsin.</p>
+                <p class="text-slate-400 text-[11px]">Kullanıcı adı ve şifren otomatik doldurulur. Dilersen değiştirebilir veya Google ile giriş yapabilirsin.</p>
             </div>
 
             <form id="loginForm" class="space-y-4 relative z-10" onsubmit="handleLogin(event)">
@@ -94,10 +97,17 @@
                     </div>
                 </div>
 
-                <div class="pt-3">
+                <div class="pt-3 space-y-3">
                     <button type="submit"
                         class="w-full py-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold rounded-2xl shadow-lg shadow-indigo-600/30 transition-all transform active:scale-[0.99] cursor-pointer text-sm tracking-wide">
                         Sisteme Güvenli Giriş
+                    </button>
+                    
+                    <!-- Google ile Giriş Butonu -->
+                    <button type="button" onclick="loginWithGoogle()"
+                        class="w-full py-3.5 bg-white hover:bg-slate-100 text-slate-900 font-bold rounded-2xl shadow-lg transition flex items-center justify-center space-x-3 cursor-pointer text-sm">
+                        <i class="fa-brands fa-google text-red-500 text-base"></i>
+                        <span>Google ile Kolayca Giriş Yap</span>
                     </button>
                 </div>
             </form>
@@ -169,9 +179,7 @@
             <!-- DASHBOARD SEKMESİ -->
             <div id="tabDashboard" class="space-y-8">
                 
-                <!-- Üst Kontrol & Dönem Kartı (Yepyeni Tasarım) -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <!-- Ay Seçimi ve Durum -->
                     <div class="glass-panel rounded-3xl p-6 shadow-2xl relative overflow-hidden flex flex-col justify-between border border-indigo-500/20">
                         <div class="absolute -right-16 -top-16 w-36 h-36 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
                         <div class="flex items-center justify-between mb-4">
@@ -197,7 +205,6 @@
                         </button>
                     </div>
 
-                    <!-- Hızlı İşlem Kısayolları Kartı -->
                     <div class="glass-panel rounded-3xl p-6 shadow-2xl relative overflow-hidden flex flex-col justify-between border border-purple-500/20 lg:col-span-2">
                         <div class="absolute -left-16 -bottom-16 w-36 h-36 bg-purple-600/15 rounded-full blur-3xl pointer-events-none"></div>
                         <div>
@@ -218,9 +225,7 @@
                     </div>
                 </div>
 
-                <!-- Özet Kartları (Ultra Modern) -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                    <!-- Toplam Gelir -->
                     <div class="glass-panel rounded-3xl p-7 relative overflow-hidden shadow-xl border border-emerald-500/20 hover:border-emerald-500/40 transition duration-300">
                         <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-emerald-500/15 rounded-full blur-3xl"></div>
                         <div class="flex items-center justify-between mb-4">
@@ -232,7 +237,6 @@
                         <h2 id="totalIncomeText" class="text-3xl font-extrabold tracking-tight text-emerald-400">0.00 ₺</h2>
                     </div>
 
-                    <!-- Toplam Gider -->
                     <div class="glass-panel rounded-3xl p-7 relative overflow-hidden shadow-xl border border-rose-500/20 hover:border-rose-500/40 transition duration-300">
                         <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-rose-500/15 rounded-full blur-3xl"></div>
                         <div class="flex items-center justify-between mb-4">
@@ -244,7 +248,6 @@
                         <h2 id="totalExpenseText" class="text-3xl font-extrabold tracking-tight text-rose-400">0.00 ₺</h2>
                     </div>
 
-                    <!-- Kalan Bütçe -->
                     <div class="glass-panel rounded-3xl p-7 relative overflow-hidden shadow-xl border border-indigo-500/20 hover:border-indigo-500/40 transition duration-300">
                         <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-indigo-500/15 rounded-full blur-3xl"></div>
                         <div class="flex items-center justify-between mb-4">
@@ -257,9 +260,7 @@
                     </div>
                 </div>
 
-                <!-- Grafik ve İşlem Listesi -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <!-- Pasta Grafik -->
                     <div class="glass-panel rounded-3xl p-7 shadow-xl lg:col-span-1 flex flex-col justify-between border border-slate-800">
                         <div>
                             <h3 class="text-base font-bold text-slate-100 mb-1">Harcama Dağılımı</h3>
@@ -273,7 +274,6 @@
                         </div>
                     </div>
 
-                    <!-- İşlem Tablosu -->
                     <div class="glass-panel rounded-3xl p-7 shadow-xl lg:col-span-2 flex flex-col border border-slate-800">
                         <div class="flex items-center justify-between mb-6">
                             <div>
@@ -302,7 +302,6 @@
                                     </tr>
                                 </thead>
                                 <tbody id="transactionsTableBody" class="divide-y divide-slate-800/40 text-sm">
-                                    <!-- Dinamik -->
                                 </tbody>
                             </table>
                             <div id="emptyTransactions" class="hidden py-16 text-center text-slate-500 text-sm">
@@ -317,7 +316,6 @@
 
             </div>
 
-            <!-- GEÇMİŞ AYLAR RAPORU SEKMESİ -->
             <div id="tabReports" class="space-y-6 hidden">
                 <div class="glass-panel rounded-3xl p-8 shadow-xl border border-slate-800">
                     <h3 class="text-xl font-extrabold text-slate-100 mb-1">Geçmiş Aylar Finansal Raporu</h3>
@@ -335,7 +333,6 @@
                                 </tr>
                             </thead>
                             <tbody id="reportsTableBody" class="divide-y divide-slate-800/40 text-sm">
-                                <!-- Dinamik raporlar -->
                             </tbody>
                         </table>
                     </div>
@@ -472,8 +469,17 @@
         </div>
     </div>
 
-    <!-- JavaScript Mantığı -->
+    <!-- JavaScript Mantığı ve Firebase -->
     <script>
+        // Firebase Ayarları
+        const firebaseConfig = {
+            apiKey: "AIzaSyAUI9fr9Yry_kSGKcaE4o6xnrAAZWDQrFI",
+            authDomain: "cuzdanpro-fea8b.firebaseapp.com",
+            projectId: "cuzdanpro-fea8b"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
         const months = [
             "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
             "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
@@ -483,6 +489,7 @@
         const DEFAULT_PASS = "123456";
 
         let currentUser = null;
+        let currentUserId = "local_user";
         let selectedMonthIndex = new Date().getMonth();
         let appData = {}; 
         let expenseChartInstance = null;
@@ -490,6 +497,18 @@
         window.onload = function () {
             initializeMonthsDropdown();
             checkAutoFillLogin();
+
+            // Firebase Oturum Durumu Kontrolü
+            firebase.auth().onAuthStateChanged((user) => {
+                if (user) {
+                    currentUser = user.displayName || user.email;
+                    currentUserId = user.uid;
+                    document.getElementById("loginView").classList.add("hidden");
+                    document.getElementById("mainApp").classList.remove("hidden");
+                    document.getElementById("displayUsername").textContent = currentUser;
+                    loadAppData();
+                }
+            });
         };
 
         function initializeMonthsDropdown() {
@@ -509,23 +528,18 @@
         function checkAutoFillLogin() {
             const savedUser = localStorage.getItem("cuzdan_user") || DEFAULT_USER;
             const savedPass = localStorage.getItem("cuzdan_pass") || DEFAULT_PASS;
-
             document.getElementById("usernameInput").value = savedUser;
             document.getElementById("passwordInput").value = savedPass;
         }
 
         function toggleEditCredentials() {
-            const uInput = document.getElementById("usernameInput");
-            const pInput = document.getElementById("passwordInput");
-            uInput.focus();
-            showCustomMessage("Bilgi Güncelleme", "Kullanıcı adı ve şifrenizi dilediğiniz gibi güncelleyip giriş yapabilirsiniz. Yeni bilgileriniz otomatik hatırlanacaktır.", "info");
+            document.getElementById("usernameInput").focus();
+            showCustomMessage("Bilgi Güncelleme", "Kullanıcı adı ve şifrenizi dilediğiniz gibi güncelleyip giriş yapabilirsiniz.", "info");
         }
 
-        // Şifre Göster/Gizle Göz İşareti
         function togglePasswordVisibility() {
             const passwordInput = document.getElementById("passwordInput");
             const toggleIcon = document.getElementById("togglePasswordIcon");
-
             if (passwordInput.type === "password") {
                 passwordInput.type = "text";
                 toggleIcon.classList.remove("fa-eye");
@@ -537,6 +551,26 @@
             }
         }
 
+        // Google ile Giriş Fonksiyonu
+        function loginWithGoogle() {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            firebase.auth().signInWithPopup(provider)
+                .then((result) => {
+                    const user = result.user;
+                    currentUser = user.displayName || user.email;
+                    currentUserId = user.uid;
+
+                    document.getElementById("loginView").classList.add("hidden");
+                    document.getElementById("mainApp").classList.remove("hidden");
+                    document.getElementById("displayUsername").textContent = currentUser;
+
+                    loadAppData();
+                })
+                .catch((error) => {
+                    showCustomMessage("Giriş Hatası", error.message, "info");
+                });
+        }
+
         function handleLogin(event) {
             event.preventDefault();
             const user = document.getElementById("usernameInput").value.trim();
@@ -544,6 +578,7 @@
 
             if (user && pass) {
                 currentUser = user;
+                currentUserId = "user_" + user;
                 localStorage.setItem("cuzdan_user", user);
                 localStorage.setItem("cuzdan_pass", pass);
 
@@ -552,37 +587,64 @@
                 document.getElementById("displayUsername").textContent = currentUser;
 
                 loadAppData();
-                updateDashboard();
-                updateReportsTable();
             }
         }
 
         function handleLogout() {
-            currentUser = null;
-            document.getElementById("mainApp").classList.add("hidden");
-            document.getElementById("loginView").classList.remove("hidden");
-            checkAutoFillLogin();
+            firebase.auth().signOut().then(() => {
+                currentUser = null;
+                currentUserId = "local_user";
+                document.getElementById("mainApp").classList.add("hidden");
+                document.getElementById("loginView").classList.remove("hidden");
+                checkAutoFillLogin();
+            });
         }
 
+        // Firestore'dan Verileri Çekme (Bulut Senkronizasyonu)
         function loadAppData() {
-            const dataKey = `cuzdan_pro_data_${currentUser}`;
-            const stored = localStorage.getItem(dataKey);
+            const docRef = db.collection("cuzdan_data").doc(currentUserId);
+            docRef.get().then((doc) => {
+                if (doc.exists && doc.data().appData) {
+                    appData = doc.data().appData;
+                } else {
+                    appData = {};
+                    months.forEach((_, idx) => {
+                        appData[idx] = { transactions: [], closed: false };
+                    });
+                }
+                updateDashboard();
+                updateReportsTable();
+            }).catch((error) => {
+                console.error("Veri yüklenirken hata:", error);
+                // Hata durumunda yerel hafızaya fallback
+                loadLocalAppData();
+            });
+        }
+
+        function loadLocalAppData() {
+            const stored = localStorage.getItem(`cuzdan_pro_data_${currentUserId}`);
             if (stored) {
                 appData = JSON.parse(stored);
             } else {
                 appData = {};
                 months.forEach((_, idx) => {
-                    appData[idx] = {
-                        transactions: [],
-                        closed: false
-                    };
+                    appData[idx] = { transactions: [], closed: false };
                 });
             }
+            updateDashboard();
+            updateReportsTable();
         }
 
+        // Firestore'a Verileri Kaydetme (Buluta Kayıt)
         function saveAppData() {
-            const dataKey = `cuzdan_pro_data_${currentUser}`;
-            localStorage.setItem(dataKey, JSON.stringify(appData));
+            localStorage.setItem(`cuzdan_pro_data_${currentUserId}`, JSON.stringify(appData));
+            
+            db.collection("cuzdan_data").doc(currentUserId).set({
+                appData: appData,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }).catch((error) => {
+                console.error("Buluta kaydedilemedi:", error);
+            });
         }
 
         function switchTab(tabName) {
@@ -596,7 +658,6 @@
             if (tabName === 'dashboard') {
                 dashboardTab.classList.remove("hidden");
                 reportsTab.classList.add("hidden");
-                
                 navDash.className = "px-5 py-2 rounded-xl text-xs font-bold transition bg-indigo-600 text-white shadow-md shadow-indigo-600/30";
                 navRep.className = "px-5 py-2 rounded-xl text-xs font-bold transition text-slate-400 hover:text-slate-200";
                 mobNavDash.className = "flex-1 py-2.5 rounded-xl text-xs font-bold text-center bg-indigo-600 text-white shadow";
@@ -604,12 +665,10 @@
             } else {
                 dashboardTab.classList.add("hidden");
                 reportsTab.classList.remove("hidden");
-
                 navRep.className = "px-5 py-2 rounded-xl text-xs font-bold transition bg-indigo-600 text-white shadow-md shadow-indigo-600/30";
                 navDash.className = "px-5 py-2 rounded-xl text-xs font-bold transition text-slate-400 hover:text-slate-200";
                 mobNavRep.className = "flex-1 py-2.5 rounded-xl text-xs font-bold text-center bg-indigo-600 text-white shadow";
                 mobNavDash.className = "flex-1 py-2.5 rounded-xl text-xs font-bold text-center bg-slate-900 text-slate-400 border border-slate-800";
-
                 updateReportsTable();
             }
         }
@@ -619,20 +678,16 @@
             updateDashboard();
         }
 
-        // Ayı Kapat ve Yeni Aya Geç
         function closeCurrentMonth() {
             if (!appData[selectedMonthIndex]) return;
-
             appData[selectedMonthIndex].closed = true;
             saveAppData();
-
-            showCustomMessage("Ay Kapatıldı", `${months[selectedMonthIndex]} dönemi başarıyla kapatıldı, kilitlendi ve geçmiş raporlara işlendi.`, "success");
+            showCustomMessage("Ay Kapatıldı", `${months[selectedMonthIndex]} dönemi başarıyla kapatıldı ve raporlara işlendi.`, "success");
 
             if (selectedMonthIndex < 11) {
                 selectedMonthIndex += 1;
                 document.getElementById("monthSelector").value = selectedMonthIndex;
             }
-
             updateDashboard();
             updateReportsTable();
         }
@@ -650,7 +705,6 @@
                 icon.className = "fa-solid fa-info";
                 container.className = "w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center text-xl mx-auto mb-4";
             }
-
             document.getElementById("messageModal").classList.remove("hidden");
         }
 
@@ -659,8 +713,7 @@
         }
 
         function openExpenseModal() {
-            const currentMonthData = appData[selectedMonthIndex];
-            if (currentMonthData && currentMonthData.closed) {
+            if (appData[selectedMonthIndex] && appData[selectedMonthIndex].closed) {
                 showCustomMessage("Ay Kilitli", "Bu ay kapatıldığı için yeni harcama eklenemez.", "info");
                 return;
             }
@@ -673,8 +726,7 @@
         }
 
         function openIncomeModal() {
-            const currentMonthData = appData[selectedMonthIndex];
-            if (currentMonthData && currentMonthData.closed) {
+            if (appData[selectedMonthIndex] && appData[selectedMonthIndex].closed) {
                 showCustomMessage("Ay Kilitli", "Bu ay kapatıldığı için yeni gelir eklenemez.", "info");
                 return;
             }
@@ -688,7 +740,6 @@
 
         function addTransaction(event, type) {
             event.preventDefault();
-
             let category, amount, note, date;
             if (type === 'gider') {
                 category = document.getElementById("expenseCategory").value;
@@ -705,7 +756,6 @@
             }
 
             const txMonth = new Date(date).getMonth();
-
             if (appData[txMonth] && appData[txMonth].closed) {
                 showCustomMessage("Ay Kapalı", "İşlem eklemek istediğiniz tarih kapatılmış bir aya ait.", "info");
                 return;
@@ -731,18 +781,15 @@
                 selectedMonthIndex = txMonth;
                 document.getElementById("monthSelector").value = selectedMonthIndex;
             }
-
             updateDashboard();
         }
 
         function deleteTransaction(id) {
-            const currentMonthData = appData[selectedMonthIndex];
-            if (currentMonthData && currentMonthData.closed) {
+            if (appData[selectedMonthIndex] && appData[selectedMonthIndex].closed) {
                 showCustomMessage("Ay Kilitli", "Kapatılmış aylardaki işlemler silinemez.", "info");
                 return;
             }
-
-            currentMonthData.transactions = currentMonthData.transactions.filter(item => item.id !== id);
+            appData[selectedMonthIndex].transactions = appData[selectedMonthIndex].transactions.filter(item => item.id !== id);
             saveAppData();
             updateDashboard();
         }
@@ -769,7 +816,6 @@
 
             let totalIncome = 0;
             let totalExpense = 0;
-
             const tbody = document.getElementById("transactionsTableBody");
             tbody.innerHTML = "";
             const emptyDiv = document.getElementById("emptyTransactions");
@@ -838,15 +884,9 @@
             const balance = totalIncome - totalExpense;
             const balanceText = document.getElementById("balanceText");
             balanceText.textContent = balance.toLocaleString('tr-TR', {minimumFractionDigits: 2}) + " ₺";
-            
-            if (balance >= 0) {
-                balanceText.className = "text-3xl font-extrabold tracking-tight text-indigo-400";
-            } else {
-                balanceText.className = "text-3xl font-extrabold tracking-tight text-rose-400";
-            }
+            balanceText.className = balance >= 0 ? "text-3xl font-extrabold tracking-tight text-indigo-400" : "text-3xl font-extrabold tracking-tight text-rose-400";
 
             document.getElementById("currentMonthTitle").textContent = `${months[selectedMonthIndex]} dönemi toplam ${transactions.length} kayıt`;
-
             updateChart(transactions);
         }
 
@@ -860,7 +900,6 @@
         function updateChart(transactions) {
             const ctx = document.getElementById("expenseChart").getContext("2d");
             const noDataMsg = document.getElementById("noDataMessage");
-
             const expenses = transactions.filter(t => t.type === 'gider');
             
             if (expenses.length === 0) {
@@ -881,16 +920,7 @@
 
             const labels = Object.keys(categoryTotals);
             const data = Object.values(categoryTotals);
-
-            const backgroundColors = [
-                '#f59e0b', // Market
-                '#10b981', // Manav
-                '#a855f7', // Alışveriş
-                '#3b82f6', // Fatura
-                '#f43f5e', // Yemek
-                '#14b8a6', // Harçlık
-                '#64748b'  // Diğer
-            ];
+            const backgroundColors = ['#f59e0b', '#10b981', '#a855f7', '#3b82f6', '#f43f5e', '#14b8a6', '#64748b'];
 
             if (expenseChartInstance) {
                 expenseChartInstance.data.labels = labels;
@@ -901,12 +931,7 @@
                     type: 'doughnut',
                     data: {
                         labels: labels,
-                        datasets: [{
-                            data: data,
-                            backgroundColor: backgroundColors,
-                            borderWidth: 0,
-                            hoverOffset: 6
-                        }]
+                        datasets: [{ data: data, backgroundColor: backgroundColors, borderWidth: 0, hoverOffset: 6 }]
                     },
                     options: {
                         responsive: true,
@@ -914,11 +939,7 @@
                         plugins: {
                             legend: {
                                 position: 'bottom',
-                                labels: {
-                                    boxWidth: 12,
-                                    color: '#94a3b8',
-                                    font: { family: 'Outfit', size: 11, weight: '600' }
-                                }
+                                labels: { boxWidth: 12, color: '#94a3b8', font: { family: 'Outfit', size: 11, weight: '600' } }
                             }
                         },
                         cutout: '75%'
@@ -935,7 +956,6 @@
                 const monthData = appData[idx] || { transactions: [], closed: false };
                 let inc = 0;
                 let exp = 0;
-
                 monthData.transactions.forEach(t => {
                     if (t.type === 'gelir') inc += t.amount;
                     else exp += t.amount;
@@ -943,7 +963,6 @@
 
                 const bal = inc - exp;
                 const isClosed = monthData.closed;
-
                 const tr = document.createElement("tr");
                 tr.className = "hover:bg-slate-800/40 transition border-b border-slate-800/50";
                 
