@@ -431,7 +431,40 @@
         </div>
     </div>
 
-    <!-- JavaScript & Firebase -->
+    <!-- Firebase Firestore Bağlantısı -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAUI9fr9Yry_kSGKcaE4o6xnrAAZWDQrFI",
+            authDomain: "cuzdanpro-fea8b.firebaseapp.com",
+            projectId: "cuzdanpro-fea8b",
+            storageBucket: "cuzdanpro-fea8b.firebasestorage.app",
+            messagingSenderId: "72455096482",
+            appId: "1:72455096482:web:281be3e96ce2fd14d0effb",
+            measurementId: "G-V4ZC91Q0KK"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.saveToFirestore = async function (userId, data) {
+            if (!userId) return;
+            await setDoc(doc(db, "users", String(userId)), {
+                updatedAt: new Date().toISOString(),
+                data: data
+            });
+        };
+
+        window.loadFromFirestore = async function (userId) {
+            if (!userId) return null;
+            const snap = await getDoc(doc(db, "users", String(userId)));
+            return snap.exists() ? snap.data().data : null;
+        };
+    </script>
+
+    <!-- JavaScript -->
     <script>
         // Google Cloud Console'dan aldığın Web OAuth Client ID'yi buraya yaz.
         const GOOGLE_CLIENT_ID = "72455096482-7d4685ldf3qna75p237nldp4no09b010.apps.googleusercontent.com";
@@ -449,9 +482,6 @@
         window.onload = function () {
             initializeMonthsDropdown();
             checkAutoFillLogin();
-
-            // Oturum bilgisi sunucuda doğrulanmadığından otomatik güvenli oturum açma yapılmaz.
-            // Google girişi kullanıcı butona bastığında başlatılır.
         };
 
         function initializeMonthsDropdown() {
@@ -505,8 +535,6 @@
             google.accounts.id.prompt();
         }
 
-        // Bu işlem Google kimlik bilgisini yalnızca tarayıcıda arayüzü kişiselleştirmek için okur.
-        // Sunucu tarafı doğrulama olmadığı için güvenli/korumalı hesap girişi sayılmaz.
         function handleGoogleCredential(response) {
             try {
                 const payloadPart = response.credential.split(".")[1];
@@ -557,7 +585,21 @@
             checkAutoFillLogin();
         }
 
-        function loadAppData() {
+        async function loadAppData() {
+            try {
+                if (typeof window.loadFromFirestore === "function") {
+                    const cloudData = await window.loadFromFirestore(currentUserId);
+                    if (cloudData) {
+                        appData = cloudData;
+                        localStorage.setItem(`cuzdan_pro_data_${currentUserId}`, JSON.stringify(appData));
+                        updateDashboard();
+                        updateReportsTable();
+                        return;
+                    }
+                }
+            } catch (error) {
+                console.error("Firestore okuma hatası:", error);
+            }
             loadLocalAppData();
         }
 
@@ -571,8 +613,15 @@
             updateReportsTable();
         }
 
-        function saveAppData() {
+        async function saveAppData() {
             localStorage.setItem(`cuzdan_pro_data_${currentUserId}`, JSON.stringify(appData));
+            try {
+                if (typeof window.saveToFirestore === "function") {
+                    await window.saveToFirestore(currentUserId, appData);
+                }
+            } catch (error) {
+                console.error("Firestore kaydetme hatası:", error);
+            }
         }
 
         function switchTab(tabName) {
@@ -683,114 +732,4 @@
                 closeBtn.disabled = false;
             }
 
-            let totalIncome = 0, totalExpense = 0;
-            const tbody = document.getElementById("transactionsTableBody");
-            tbody.innerHTML = "";
-            const emptyDiv = document.getElementById("emptyTransactions");
-
-            if (transactions.length === 0) {
-                emptyDiv.classList.remove("hidden");
-            } else {
-                emptyDiv.classList.add("hidden");
-                transactions.sort((a, b) => new Date(b.date) - new Date(a.date));
-                transactions.forEach(tx => {
-                    if (tx.type === 'gelir') totalIncome += tx.amount;
-                    else totalExpense += tx.amount;
-
-                    const tr = document.createElement("tr");
-                    tr.className = "hover:bg-slate-800/40 transition border-b border-slate-800/50";
-                    tr.innerHTML = `
-                        <td class="py-3.5 px-3">
-                            <div class="flex items-center space-x-3.5">
-                                <span class="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-xs flex-shrink-0 text-slate-300">
-                                    <i class="fa-solid fa-tag"></i>
-                                </span>
-                                <div>
-                                    <div class="font-bold text-slate-200 text-xs">${tx.category}</div>
-                                    <div class="text-[11px] text-slate-400">${tx.note}</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="py-3.5 px-3">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold ${tx.type === 'gelir' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'}">
-                                ${tx.type === 'gelir' ? 'Gelir' : 'Gider'}
-                            </span>
-                        </td>
-                        <td class="py-3.5 px-3 font-bold text-xs ${tx.type === 'gelir' ? 'text-emerald-400' : 'text-slate-200'}">
-                            ${tx.type === 'gelir' ? '+' : '-'}${tx.amount.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺
-                        </td>
-                        <td class="py-3.5 px-3 text-[11px] text-slate-400">${tx.date}</td>
-                        <td class="py-3.5 px-3 text-right">
-                            <button onclick="deleteTransaction('${tx.id}')" class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-rose-500/20 text-slate-400 transition inline-flex items-center justify-center border border-slate-800 cursor-pointer">
-                                <i class="fa-solid fa-trash-can text-[10px]"></i>
-                            </button>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            }
-
-            document.getElementById("totalIncomeText").textContent = totalIncome.toLocaleString('tr-TR', {minimumFractionDigits: 2}) + " ₺";
-            document.getElementById("totalExpenseText").textContent = totalExpense.toLocaleString('tr-TR', {minimumFractionDigits: 2}) + " ₺";
-            const balance = totalIncome - totalExpense;
-            const balanceText = document.getElementById("balanceText");
-            balanceText.textContent = balance.toLocaleString('tr-TR', {minimumFractionDigits: 2}) + " ₺";
-            balanceText.className = balance >= 0 ? "text-3xl font-extrabold tracking-tight text-indigo-400" : "text-3xl font-extrabold tracking-tight text-rose-400";
-            document.getElementById("currentMonthTitle").textContent = `${months[selectedMonthIndex]} dönemi toplam ${transactions.length} kayıt`;
-            updateChart(transactions);
-        }
-
-        function updateChart(transactions) {
-            const ctx = document.getElementById("expenseChart").getContext("2d");
-            const noDataMsg = document.getElementById("noDataMessage");
-            const expenses = transactions.filter(t => t.type === 'gider');
-            
-            if (expenses.length === 0) {
-                noDataMsg.classList.remove("hidden");
-                if (expenseChartInstance) { expenseChartInstance.destroy(); expenseChartInstance = null; }
-                return;
-            }
-            noDataMsg.classList.add("hidden");
-
-            const categoryTotals = {};
-            expenses.forEach(t => { categoryTotals[t.category] = (categoryTotals[t.category] || 0) + t.amount; });
-
-            if (expenseChartInstance) {
-                expenseChartInstance.data.labels = Object.keys(categoryTotals);
-                expenseChartInstance.data.datasets[0].data = Object.values(categoryTotals);
-                expenseChartInstance.update();
-            } else {
-                expenseChartInstance = new Chart(ctx, {
-                    type: 'doughnut',
-                    data: {
-                        labels: Object.keys(categoryTotals),
-                        datasets: [{ data: Object.values(categoryTotals), backgroundColor: ['#f59e0b', '#10b981', '#a855f7', '#3b82f6', '#f43f5e', '#14b8a6', '#64748b'], borderWidth: 0 }]
-                    },
-                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 11 } } } }, cutout: '75%' }
-                });
-            }
-        }
-
-        function updateReportsTable() {
-            const tbody = document.getElementById("reportsTableBody");
-            tbody.innerHTML = "";
-            months.forEach((monthName, idx) => {
-                const monthData = appData[idx] || { transactions: [], closed: false };
-                let inc = 0, exp = 0;
-                monthData.transactions.forEach(t => { if (t.type === 'gelir') inc += t.amount; else exp += t.amount; });
-                const bal = inc - exp;
-                const tr = document.createElement("tr");
-                tr.className = "hover:bg-slate-800/40 transition border-b border-slate-800/50";
-                tr.innerHTML = `
-                    <td class="py-4 px-4 font-extrabold text-slate-200 text-xs">${monthName} ${idx === selectedMonthIndex ? '(Aktif)' : ''}</td>
-                    <td class="py-4 px-4 font-bold text-xs text-emerald-400">+${inc.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</td>
-                    <td class="py-4 px-4 font-bold text-xs text-rose-400">-${exp.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</td>
-                    <td class="py-4 px-4 font-extrabold text-xs ${bal >= 0 ? 'text-indigo-400' : 'text-rose-400'}">${bal.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</td>
-                    <td class="py-4 px-4 text-right"><span class="text-xs ${monthData.closed ? 'text-amber-400' : 'text-emerald-400'}">${monthData.closed ? 'Kapatıldı' : 'Aktif'}</span></td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-    </script>
-</body>
-</html>
+            let totalIncome = 0, total
