@@ -23,10 +23,8 @@
             }
         }
     </script>
-    <!-- Firebase SDK (Compat) -->
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <!-- Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <!-- FontAwesome İkonları -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Chart.js Grafikler -->
@@ -435,13 +433,8 @@
 
     <!-- JavaScript & Firebase -->
     <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyAUI9fr9Yry_kSGKcaE4o6xnrAAZWDQrFI",
-            authDomain: "cuzdanpro-fea8b.firebaseapp.com",
-            projectId: "cuzdanpro-fea8b"
-        };
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.firestore();
+        // Google Cloud Console'dan aldığın Web OAuth Client ID'yi buraya yaz.
+        const GOOGLE_CLIENT_ID = "72455096482-7d4685ldf3qna75p237nldp4no09b010.apps.googleusercontent.com";
 
         const months = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
         const DEFAULT_USER = "cuzdanpro";
@@ -457,16 +450,8 @@
             initializeMonthsDropdown();
             checkAutoFillLogin();
 
-            firebase.auth().onAuthStateChanged((user) => {
-                if (user) {
-                    currentUser = user.displayName || user.email;
-                    currentUserId = user.uid;
-                    document.getElementById("loginView").classList.add("hidden");
-                    document.getElementById("mainApp").classList.remove("hidden");
-                    document.getElementById("displayUsername").textContent = currentUser;
-                    loadAppData();
-                }
-            });
+            // Oturum bilgisi sunucuda doğrulanmadığından otomatik güvenli oturum açma yapılmaz.
+            // Google girişi kullanıcı butona bastığında başlatılır.
         };
 
         function initializeMonthsDropdown() {
@@ -483,7 +468,7 @@
 
         function checkAutoFillLogin() {
             document.getElementById("usernameInput").value = localStorage.getItem("cuzdan_user") || DEFAULT_USER;
-            document.getElementById("passwordInput").value = localStorage.getItem("cuzdan_pass") || DEFAULT_PASS;
+            document.getElementById("passwordInput").value = "";
         }
 
         function toggleEditCredentials() {
@@ -503,20 +488,44 @@
         }
 
         function loginWithGoogle() {
-            const provider = new firebase.auth.GoogleAuthProvider();
-            firebase.auth().signInWithPopup(provider)
-                .then((result) => {
-                    const user = result.user;
-                    currentUser = user.displayName || user.email;
-                    currentUserId = user.uid;
-                    document.getElementById("loginView").classList.add("hidden");
-                    document.getElementById("mainApp").classList.remove("hidden");
-                    document.getElementById("displayUsername").textContent = currentUser;
-                    loadAppData();
-                })
-                .catch((error) => {
-                    showCustomMessage("Giriş Hatası", error.message, "info");
-                });
+            if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID === "GOOGLE_CLIENT_ID_BURAYA") {
+                showCustomMessage("Google kurulumu eksik", "Önce GOOGLE_CLIENT_ID_BURAYA alanına Google Cloud Web Client ID değerini eklemelisin.", "info");
+                return;
+            }
+            if (!window.google || !google.accounts || !google.accounts.id) {
+                showCustomMessage("Google yüklenemedi", "Google giriş servisi yüklenemedi. Sayfayı yenileyip tekrar dene.", "info");
+                return;
+            }
+
+            google.accounts.id.initialize({
+                client_id: GOOGLE_CLIENT_ID,
+                callback: handleGoogleCredential,
+                auto_select: false
+            });
+            google.accounts.id.prompt();
+        }
+
+        // Bu işlem Google kimlik bilgisini yalnızca tarayıcıda arayüzü kişiselleştirmek için okur.
+        // Sunucu tarafı doğrulama olmadığı için güvenli/korumalı hesap girişi sayılmaz.
+        function handleGoogleCredential(response) {
+            try {
+                const payloadPart = response.credential.split(".")[1];
+                const base64 = payloadPart.replace(/-/g, "+").replace(/_/g, "/");
+                const payload = JSON.parse(decodeURIComponent(
+                    atob(base64).split("").map(c =>
+                        "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)
+                    ).join("")
+                ));
+
+                currentUser = payload.name || payload.email || "Google kullanıcısı";
+                currentUserId = "google_" + (payload.sub || payload.email);
+                document.getElementById("loginView").classList.add("hidden");
+                document.getElementById("mainApp").classList.remove("hidden");
+                document.getElementById("displayUsername").textContent = currentUser;
+                loadAppData();
+            } catch (error) {
+                showCustomMessage("Giriş Hatası", "Google kullanıcı bilgileri okunamadı. Tekrar deneyebilir misin?", "info");
+            }
         }
 
         function handleLogin(event) {
@@ -528,7 +537,6 @@
                 currentUser = user;
                 currentUserId = "user_" + user;
                 localStorage.setItem("cuzdan_user", user);
-                localStorage.setItem("cuzdan_pass", pass);
 
                 document.getElementById("loginView").classList.add("hidden");
                 document.getElementById("mainApp").classList.remove("hidden");
@@ -538,28 +546,19 @@
         }
 
         function handleLogout() {
-            firebase.auth().signOut().then(() => {
-                currentUser = null;
-                currentUserId = "local_user";
-                document.getElementById("mainApp").classList.add("hidden");
-                document.getElementById("loginView").classList.remove("hidden");
-                checkAutoFillLogin();
-            });
+            if (window.google && google.accounts && google.accounts.id) {
+                google.accounts.id.disableAutoSelect();
+            }
+            currentUser = null;
+            currentUserId = "local_user";
+            appData = {};
+            document.getElementById("mainApp").classList.add("hidden");
+            document.getElementById("loginView").classList.remove("hidden");
+            checkAutoFillLogin();
         }
 
         function loadAppData() {
-            db.collection("cuzdan_data").doc(currentUserId).get().then((doc) => {
-                if (doc.exists && doc.data().appData) {
-                    appData = doc.data().appData;
-                } else {
-                    appData = {};
-                    months.forEach((_, idx) => { appData[idx] = { transactions: [], closed: false }; });
-                }
-                updateDashboard();
-                updateReportsTable();
-            }).catch(() => {
-                loadLocalAppData();
-            });
+            loadLocalAppData();
         }
 
         function loadLocalAppData() {
@@ -574,10 +573,6 @@
 
         function saveAppData() {
             localStorage.setItem(`cuzdan_pro_data_${currentUserId}`, JSON.stringify(appData));
-            db.collection("cuzdan_data").doc(currentUserId).set({
-                appData: appData,
-                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-            }).catch(() => {});
         }
 
         function switchTab(tabName) {
