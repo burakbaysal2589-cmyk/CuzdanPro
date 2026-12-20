@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cüzdan Pro - Premium Bütçe ve Harcama Yönetimi</title>
+    <title>Cüzdan Pro - Bütçe ve Harcama Yönetimi</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -23,8 +23,6 @@
             }
         }
     </script>
-    <!-- Google Identity Services -->
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <!-- FontAwesome İkonları -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Chart.js Grafikler -->
@@ -50,65 +48,31 @@
         <div class="glass-panel rounded-3xl w-full max-w-md p-8 glow-effect relative overflow-hidden">
             <div class="absolute -top-32 -right-32 w-64 h-64 bg-indigo-600/25 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-32 -left-32 w-64 h-64 bg-purple-600/25 rounded-full blur-3xl pointer-events-none"></div>
-            
+
             <div class="text-center mb-8 relative z-10">
-                <div class="inline-flex items-center justify-center w-18 h-18 rounded-3xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 text-white text-3xl shadow-xl shadow-indigo-500/30 mb-4 transform hover:scale-105 transition duration-300">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 text-white text-3xl shadow-xl shadow-indigo-500/30 mb-4 transform hover:scale-105 transition duration-300">
                     <i class="fa-solid fa-wallet"></i>
                 </div>
                 <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent">Cüzdan Pro</h1>
-                <p class="text-slate-400 text-sm mt-1.5">Geleceğin Finans ve Bütçe Takip Sistemi</p>
+                <p class="text-slate-400 text-sm mt-1.5">Google Hesabına Bağlı Bulut Kayıt Sistemi</p>
             </div>
 
             <div class="mb-6 p-4 rounded-2xl bg-indigo-950/40 border border-indigo-500/20 text-xs text-indigo-300 relative z-10">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="font-bold flex items-center"><i class="fa-solid fa-shield-halved mr-1.5 text-indigo-400"></i> Giriş Bilgileri</span>
-                    <button type="button" onclick="toggleEditCredentials()" class="text-indigo-400 hover:text-indigo-300 font-semibold underline cursor-pointer">Değiştir</button>
-                </div>
-                <p class="text-slate-400 text-[11px]">Kullanıcı adı ve şifren otomatik doldurulur veya Google ile giriş yapabilirsin.</p>
+                <span class="font-bold flex items-center mb-1">
+                    <i class="fa-solid fa-cloud-arrow-up mr-1.5 text-indigo-400"></i> Firebase Firestore Senkronizasyonu
+                </span>
+                <p class="text-slate-400 text-[11px] leading-relaxed">
+                    Google ile giriş yaptığında verilerin <code class="text-slate-200">cuzdanpro-e3509</code> projesindeki Firestore veritabanına kaydedilir.
+                </p>
             </div>
 
-            <form id="loginForm" class="space-y-4 relative z-10" onsubmit="handleLogin(event)">
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Kullanıcı Adı</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
-                            <i class="fa-solid fa-user text-sm"></i>
-                        </span>
-                        <input type="text" id="usernameInput" required
-                            class="w-full pl-11 pr-4 py-3.5 bg-slate-900/80 border border-slate-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-100 placeholder-slate-600 text-sm transition">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Şifre</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
-                            <i class="fa-solid fa-lock text-sm"></i>
-                        </span>
-                        <input type="password" id="passwordInput" required
-                            class="w-full pl-11 pr-12 py-3.5 bg-slate-900/80 border border-slate-800 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-100 placeholder-slate-600 text-sm transition">
-                        <!-- Şifre Göster/Gizle Göz İkonu -->
-                        <button type="button" onclick="togglePasswordVisibility()" 
-                            class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-200 focus:outline-none cursor-pointer">
-                            <i id="togglePasswordIcon" class="fa-solid fa-eye text-sm"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="pt-3 space-y-3">
-                    <button type="submit"
-                        class="w-full py-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold rounded-2xl shadow-lg shadow-indigo-600/30 transition-all transform active:scale-[0.99] cursor-pointer text-sm tracking-wide">
-                        Sisteme Güvenli Giriş
-                    </button>
-                    
-                    <!-- Google ile Giriş Butonu -->
-                    <button type="button" onclick="loginWithGoogle()"
-                        class="w-full py-3.5 bg-white hover:bg-slate-100 text-slate-900 font-bold rounded-2xl shadow-lg transition flex items-center justify-center space-x-3 cursor-pointer text-sm">
-                        <i class="fa-brands fa-google text-red-500 text-base"></i>
-                        <span>Google ile Kolayca Giriş Yap</span>
-                    </button>
-                </div>
-            </form>
+            <div class="space-y-3 relative z-10">
+                <button type="button" onclick="loginWithGoogle()"
+                    class="w-full py-4 bg-white hover:bg-slate-100 text-slate-900 font-bold rounded-2xl shadow-lg transition flex items-center justify-center space-x-3 cursor-pointer text-sm">
+                    <i class="fa-brands fa-google text-red-500 text-base"></i>
+                    <span>Google ile Giriş Yap</span>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -123,18 +87,18 @@
                     <div>
                         <span class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-white via-indigo-200 to-purple-400 bg-clip-text text-transparent">Cüzdan Pro</span>
                         <div class="flex items-center space-x-1.5 mt-0.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span class="text-[11px] text-slate-400 font-medium">Finansal Kontrol Merkezi</span>
+                            <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span id="syncStatusText" class="text-[11px] text-slate-400 font-medium">Firestore Bağlı</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="hidden md:flex items-center space-x-2 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800">
-                    <button onclick="switchTab('dashboard')" id="navDashboard" class="px-5 py-2.5 rounded-xl text-xs font-bold transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-600/30 flex items-center space-x-2">
+                    <button onclick="switchTab('dashboard')" id="navDashboard" class="px-5 py-2.5 rounded-xl text-xs font-bold transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-600/30 flex items-center space-x-2 cursor-pointer">
                         <i class="fa-solid fa-chart-pie"></i>
                         <span>Panel</span>
                     </button>
-                    <button onclick="switchTab('reports')" id="navReports" class="px-5 py-2.5 rounded-xl text-xs font-bold transition text-slate-400 hover:text-slate-200 flex items-center space-x-2">
+                    <button onclick="switchTab('reports')" id="navReports" class="px-5 py-2.5 rounded-xl text-xs font-bold transition text-slate-400 hover:text-slate-200 flex items-center space-x-2 cursor-pointer">
                         <i class="fa-solid fa-clock-rotate-left"></i>
                         <span>Geçmiş Aylar</span>
                     </button>
@@ -142,11 +106,12 @@
 
                 <div class="flex items-center space-x-3">
                     <div class="flex items-center space-x-3 bg-slate-900/90 px-4 py-2.5 rounded-2xl border border-slate-800 shadow-inner">
-                        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 text-white flex items-center justify-center text-xs font-bold shadow">
+                        <img id="userAvatar" src="" alt="Profil" class="w-8 h-8 rounded-xl object-cover hidden border border-indigo-500/40">
+                        <div id="userFallbackAvatar" class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 text-white flex items-center justify-center text-xs font-bold shadow">
                             <i class="fa-solid fa-user-shield"></i>
                         </div>
                         <div class="hidden sm:block text-left">
-                            <div class="text-[10px] uppercase text-slate-400 font-bold tracking-wider">Kullanıcı</div>
+                            <div class="text-[10px] uppercase text-slate-400 font-bold tracking-wider">Google Hesabı</div>
                             <div id="displayUsername" class="text-xs font-extrabold text-slate-200"></div>
                         </div>
                     </div>
@@ -159,10 +124,10 @@
         </header>
 
         <div class="md:hidden flex glass-panel border-b border-slate-800 p-2.5 justify-center space-x-2">
-            <button onclick="switchTab('dashboard')" id="mobileNavDashboard" class="flex-1 py-3 rounded-xl text-xs font-bold text-center bg-indigo-600 text-white shadow">
+            <button onclick="switchTab('dashboard')" id="mobileNavDashboard" class="flex-1 py-3 rounded-xl text-xs font-bold text-center bg-indigo-600 text-white shadow cursor-pointer">
                 <i class="fa-solid fa-chart-pie mr-1"></i> Panel
             </button>
-            <button onclick="switchTab('reports')" id="mobileNavReports" class="flex-1 py-3 rounded-xl text-xs font-bold text-center bg-slate-900 text-slate-400 border border-slate-800">
+            <button onclick="switchTab('reports')" id="mobileNavReports" class="flex-1 py-3 rounded-xl text-xs font-bold text-center bg-slate-900 text-slate-400 border border-slate-800 cursor-pointer">
                 <i class="fa-solid fa-clock-rotate-left mr-1"></i> Geçmiş Raporlar
             </button>
         </div>
@@ -188,7 +153,7 @@
                                 </select>
                             </div>
                         </div>
-                        <button id="closeMonthBtn" onclick="closeCurrentMonth()" 
+                        <button id="closeMonthBtn" onclick="closeCurrentMonth()"
                             class="w-full py-3 bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 text-amber-400 border border-amber-500/40 rounded-2xl text-xs font-bold transition flex items-center justify-center space-x-2 shadow cursor-pointer">
                             <i class="fa-solid fa-lock text-xs"></i>
                             <span>Ayı Kapat & Yeni Aya Geç</span>
@@ -199,17 +164,17 @@
                         <div class="absolute -left-16 -bottom-16 w-36 h-36 bg-purple-600/15 rounded-full blur-3xl pointer-events-none"></div>
                         <div>
                             <span class="text-xs uppercase tracking-wider text-slate-400 font-extrabold">Hızlı İşlem Menüsü</span>
-                            <h3 class="text-lg font-bold text-slate-100 mt-1">Bütçeni Anında Yönet</h3>
-                            <p class="text-xs text-slate-400 mt-0.5">Market, Manav, Alışveriş, Fatura, Yemek ve Harçlık harcamalarını kolayca ekle.</p>
+                            <h3 class="text-lg font-bold text-slate-100 mt-1">Kayıtlarını Anında Yönet</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Market, Manav, Alışveriş, Fatura, Yemek ve Harçlık kayıtlarını ekleyebilirsin.</p>
                         </div>
-                        <div class="grid grid-cols-2 sm:grid-cols-2 gap-4 mt-4">
+                        <div class="grid grid-cols-2 gap-4 mt-4">
                             <button onclick="openIncomeModal()" class="py-3.5 px-4 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 rounded-2xl font-bold text-xs transition flex items-center justify-center space-x-2 shadow cursor-pointer">
                                 <i class="fa-solid fa-arrow-trend-up text-sm"></i>
-                                <span>Gelir Ekle</span>
+                                <span>Gelir Kaydı Ekle</span>
                             </button>
                             <button onclick="openExpenseModal()" class="py-3.5 px-4 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 rounded-2xl font-bold text-xs transition flex items-center justify-center space-x-2 shadow cursor-pointer">
                                 <i class="fa-solid fa-arrow-trend-down text-sm"></i>
-                                <span>Harcama Ekle</span>
+                                <span>Harcama Kaydı Ekle</span>
                             </button>
                         </div>
                     </div>
@@ -224,7 +189,7 @@
                                 <i class="fa-solid fa-wallet"></i>
                             </div>
                         </div>
-                        <h2 id="totalIncomeText" class="text-3xl font-extrabold tracking-tight text-emerald-400">0.00 ₺</h2>
+                        <h2 id="totalIncomeText" class="text-3xl font-extrabold tracking-tight text-emerald-400">0.00</h2>
                     </div>
 
                     <div class="glass-panel rounded-3xl p-7 relative overflow-hidden shadow-xl border border-rose-500/20 hover:border-rose-500/40 transition duration-300">
@@ -235,26 +200,26 @@
                                 <i class="fa-solid fa-receipt"></i>
                             </div>
                         </div>
-                        <h2 id="totalExpenseText" class="text-3xl font-extrabold tracking-tight text-rose-400">0.00 ₺</h2>
+                        <h2 id="totalExpenseText" class="text-3xl font-extrabold tracking-tight text-rose-400">0.00</h2>
                     </div>
 
                     <div class="glass-panel rounded-3xl p-7 relative overflow-hidden shadow-xl border border-indigo-500/20 hover:border-indigo-500/40 transition duration-300">
                         <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-indigo-500/15 rounded-full blur-3xl"></div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs uppercase tracking-wider font-extrabold text-slate-400">Kalan Net Bütçe</span>
+                            <span class="text-xs uppercase tracking-wider font-extrabold text-slate-400">Kalan Net Fark</span>
                             <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center text-lg shadow-md">
                                 <i class="fa-solid fa-scale-balanced"></i>
                             </div>
                         </div>
-                        <h2 id="balanceText" class="text-3xl font-extrabold tracking-tight text-indigo-400">0.00 ₺</h2>
+                        <h2 id="balanceText" class="text-3xl font-extrabold tracking-tight text-indigo-400">0.00</h2>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <div class="glass-panel rounded-3xl p-7 shadow-xl lg:col-span-1 flex flex-col justify-between border border-slate-800">
                         <div>
-                            <h3 class="text-base font-bold text-slate-100 mb-1">Harcama Dağılımı</h3>
-                            <p class="text-xs text-slate-400 mb-4">Market, fatura ve kategoriler</p>
+                            <h3 class="text-base font-bold text-slate-100 mb-1">Kategori Dağılımı</h3>
+                            <p class="text-xs text-slate-400 mb-4">Seçili dönem kayıtları</p>
                         </div>
                         <div class="relative w-full h-64 flex items-center justify-center">
                             <canvas id="expenseChart"></canvas>
@@ -268,7 +233,7 @@
                         <div class="flex items-center justify-between mb-6">
                             <div>
                                 <h3 class="text-base font-bold text-slate-100 mb-1">Dönem İşlem Geçmişi</h3>
-                                <p id="currentMonthTitle" class="text-xs text-slate-400">Gelir ve giderler listesi</p>
+                                <p id="currentMonthTitle" class="text-xs text-slate-400">Kayıt listesi</p>
                             </div>
                             <div class="flex space-x-2">
                                 <button onclick="openIncomeModal()" class="px-3.5 py-2 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 rounded-xl text-xs font-bold transition cursor-pointer">
@@ -307,9 +272,9 @@
 
             <div id="tabReports" class="space-y-6 hidden">
                 <div class="glass-panel rounded-3xl p-8 shadow-xl border border-slate-800">
-                    <h3 class="text-xl font-extrabold text-slate-100 mb-1">Geçmiş Aylar Finansal Raporu</h3>
-                    <p class="text-xs text-slate-400 mb-6">12 aya ait kapatılmış veya aktif tüm dönemlerin özetleri</p>
-                    
+                    <h3 class="text-xl font-extrabold text-slate-100 mb-1">Geçmiş Aylar Özeti</h3>
+                    <p class="text-xs text-slate-400 mb-6">12 aya ait kayıt özetleri</p>
+
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
@@ -317,7 +282,7 @@
                                     <th class="py-3.5 px-4">Dönem / Ay</th>
                                     <th class="py-3.5 px-4">Toplam Gelir</th>
                                     <th class="py-3.5 px-4">Toplam Gider</th>
-                                    <th class="py-3.5 px-4">Kalan Bütçe</th>
+                                    <th class="py-3.5 px-4">Net Fark</th>
                                     <th class="py-3.5 px-4 text-right">Durum</th>
                                 </tr>
                             </thead>
@@ -330,7 +295,7 @@
         </main>
     </div>
 
-    <!-- Modals -->
+    <!-- Harcama Modalı -->
     <div id="expenseModal" class="fixed inset-0 bg-[#030712]/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
         <div class="glass-panel rounded-3xl w-full max-w-md p-7 shadow-2xl relative border border-slate-700/50">
             <div class="flex items-center justify-between mb-6">
@@ -338,7 +303,7 @@
                     <span class="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20 flex items-center justify-center mr-3 text-sm">
                         <i class="fa-solid fa-minus"></i>
                     </span>
-                    Yeni Harcama Ekle
+                    Yeni Harcama Kaydı
                 </h3>
                 <button onclick="closeExpenseModal()" class="text-slate-400 hover:text-slate-200 transition cursor-pointer">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -359,24 +324,25 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tutar (₺)</label>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tutar</label>
                     <input type="number" id="expenseAmount" step="0.01" min="0.01" required placeholder="0.00" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-rose-500 text-slate-100 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">Açıklama / Not</label>
-                    <input type="text" id="expenseNote" placeholder="Örn: Market alışverişi" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-rose-500 text-slate-100 text-sm">
+                    <input type="text" id="expenseNote" placeholder="Örn: Market kaydı" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-rose-500 text-slate-100 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tarih</label>
                     <input type="date" id="expenseDate" required class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-rose-500 text-slate-100 text-sm">
                 </div>
                 <div class="pt-3">
-                    <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-rose-600 to-pink-600 text-white font-bold rounded-2xl shadow-lg transition text-sm cursor-pointer">Harcamayı Kaydet</button>
+                    <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-rose-600 to-pink-600 text-white font-bold rounded-2xl shadow-lg transition text-sm cursor-pointer">Kaydet</button>
                 </div>
             </form>
         </div>
     </div>
 
+    <!-- Gelir Modalı -->
     <div id="incomeModal" class="fixed inset-0 bg-[#030712]/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
         <div class="glass-panel rounded-3xl w-full max-w-md p-7 shadow-2xl relative border border-slate-700/50">
             <div class="flex items-center justify-between mb-6">
@@ -384,7 +350,7 @@
                     <span class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center mr-3 text-sm">
                         <i class="fa-solid fa-plus"></i>
                     </span>
-                    Yeni Gelir Ekle
+                    Yeni Gelir Kaydı
                 </h3>
                 <button onclick="closeIncomeModal()" class="text-slate-400 hover:text-slate-200 transition cursor-pointer">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -402,24 +368,25 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tutar (₺)</label>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tutar</label>
                     <input type="number" id="incomeAmount" step="0.01" min="0.01" required placeholder="0.00" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-100 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">Açıklama / Not</label>
-                    <input type="text" id="incomeNote" placeholder="Örn: Ek gelir" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-100 text-sm">
+                    <input type="text" id="incomeNote" placeholder="Örn: Ek kayıt" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-100 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tarih</label>
                     <input type="date" id="incomeDate" required class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-100 text-sm">
                 </div>
                 <div class="pt-3">
-                    <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold rounded-2xl shadow-lg transition text-sm cursor-pointer">Geliri Kaydet</button>
+                    <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold rounded-2xl shadow-lg transition text-sm cursor-pointer">Kaydet</button>
                 </div>
             </form>
         </div>
     </div>
 
+    <!-- Bilgilendirme Modalı -->
     <div id="messageModal" class="fixed inset-0 bg-[#030712]/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
         <div class="glass-panel rounded-3xl w-full max-w-sm p-7 text-center shadow-2xl border border-slate-700/50">
             <div id="messageIconContainer" class="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center text-xl mx-auto mb-4">
@@ -431,365 +398,488 @@
         </div>
     </div>
 
-    <!-- JavaScript & Firebase -->
-    <script>
-        // Google Cloud Console'dan aldığın Web OAuth Client ID'yi buraya yaz.
-        const GOOGLE_CLIENT_ID = "72455096482-7d4685ldf3qna75p237nldp4no09b010.apps.googleusercontent.com";
+    <!-- Firebase Authentication + Cloud Firestore Entegrasyonu -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB2rTtQkE6RCYtzvPKd2pr622pj96XGCys",
+            authDomain: "cuzdanpro-e3509.firebaseapp.com",
+            projectId: "cuzdanpro-e3509",
+            storageBucket: "cuzdanpro-e3509.firebasestorage.app",
+            messagingSenderId: "1094883063683",
+            appId: "1:1094883063683:web:91feb9b7e840dfe19028b6",
+            measurementId: "G-TTFQP35REW"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
 
         const months = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-        const DEFAULT_USER = "cuzdanpro";
-        const DEFAULT_PASS = "123456";
 
         let currentUser = null;
-        let currentUserId = "local_user";
+        let currentUserId = null;
         let selectedMonthIndex = new Date().getMonth();
-        let appData = {}; 
+        let appData = {};
         let expenseChartInstance = null;
 
-        window.onload = function () {
-            initializeMonthsDropdown();
-            checkAutoFillLogin();
-
-            // Oturum bilgisi sunucuda doğrulanmadığından otomatik güvenli oturum açma yapılmaz.
-            // Google girişi kullanıcı butona bastığında başlatılır.
-        };
+        function createDefaultYearData() {
+            const obj = {};
+            months.forEach((m, i) => {
+                obj[i] = { isClosed: false, transactions: [] };
+            });
+            return obj;
+        }
 
         function initializeMonthsDropdown() {
             const select = document.getElementById("monthSelector");
+            if (!select) return;
             select.innerHTML = "";
-            months.forEach((month, index) => {
-                const opt = document.createElement("option");
-                opt.value = index;
-                opt.text = month;
-                if (index === selectedMonthIndex) opt.selected = true;
-                select.appendChild(opt);
+            months.forEach((m, index) => {
+                const option = document.createElement("option");
+                option.value = index;
+                option.textContent = m;
+                if (index === selectedMonthIndex) option.selected = true;
+                select.appendChild(option);
             });
         }
 
-        function checkAutoFillLogin() {
-            document.getElementById("usernameInput").value = localStorage.getItem("cuzdan_user") || DEFAULT_USER;
-            document.getElementById("passwordInput").value = "";
+        function setSyncIndicator(state, text) {
+            const dot = document.getElementById("syncDot");
+            const label = document.getElementById("syncStatusText");
+            if (label) label.textContent = text;
+            if (!dot) return;
+            dot.classList.remove("bg-emerald-500", "bg-amber-400", "bg-rose-500");
+            if (state === "ok") dot.classList.add("bg-emerald-500");
+            else if (state === "saving") dot.classList.add("bg-amber-400");
+            else dot.classList.add("bg-rose-500");
         }
 
-        function toggleEditCredentials() {
-            document.getElementById("usernameInput").focus();
-        }
-
-        function togglePasswordVisibility() {
-            const passwordInput = document.getElementById("passwordInput");
-            const toggleIcon = document.getElementById("togglePasswordIcon");
-            if (passwordInput.type === "password") {
-                passwordInput.type = "text";
-                toggleIcon.className = "fa-solid fa-eye-slash text-sm";
-            } else {
-                passwordInput.type = "password";
-                toggleIcon.className = "fa-solid fa-eye text-sm";
-            }
-        }
-
-        function loginWithGoogle() {
-            if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID === "GOOGLE_CLIENT_ID_BURAYA") {
-                showCustomMessage("Google kurulumu eksik", "Önce GOOGLE_CLIENT_ID_BURAYA alanına Google Cloud Web Client ID değerini eklemelisin.", "info");
-                return;
-            }
-            if (!window.google || !google.accounts || !google.accounts.id) {
-                showCustomMessage("Google yüklenemedi", "Google giriş servisi yüklenemedi. Sayfayı yenileyip tekrar dene.", "info");
-                return;
-            }
-
-            google.accounts.id.initialize({
-                client_id: GOOGLE_CLIENT_ID,
-                callback: handleGoogleCredential,
-                auto_select: false
-            });
-            google.accounts.id.prompt();
-        }
-
-        // Bu işlem Google kimlik bilgisini yalnızca tarayıcıda arayüzü kişiselleştirmek için okur.
-        // Sunucu tarafı doğrulama olmadığı için güvenli/korumalı hesap girişi sayılmaz.
-        function handleGoogleCredential(response) {
+        window.loginWithGoogle = async function () {
             try {
-                const payloadPart = response.credential.split(".")[1];
-                const base64 = payloadPart.replace(/-/g, "+").replace(/_/g, "/");
-                const payload = JSON.parse(decodeURIComponent(
-                    atob(base64).split("").map(c =>
-                        "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)
-                    ).join("")
-                ));
-
-                currentUser = payload.name || payload.email || "Google kullanıcısı";
-                currentUserId = "google_" + (payload.sub || payload.email);
-                document.getElementById("loginView").classList.add("hidden");
-                document.getElementById("mainApp").classList.remove("hidden");
-                document.getElementById("displayUsername").textContent = currentUser;
-                loadAppData();
-            } catch (error) {
-                showCustomMessage("Giriş Hatası", "Google kullanıcı bilgileri okunamadı. Tekrar deneyebilir misin?", "info");
+                await signInWithPopup(auth, provider);
+            } catch (err) {
+                showMessage("Giriş Hatası", "Google ile giriş başarısız oldu: " + err.message, "error");
             }
-        }
+        };
 
-        function handleLogin(event) {
-            event.preventDefault();
-            const user = document.getElementById("usernameInput").value.trim();
-            const pass = document.getElementById("passwordInput").value.trim();
+        window.handleLogout = async function () {
+            try {
+                await signOut(auth);
+                currentUser = null;
+                currentUserId = null;
+                appData = {};
+                document.getElementById("mainApp").classList.add("hidden");
+                document.getElementById("loginView").classList.remove("hidden");
+            } catch (err) {
+                showMessage("Çıkış Hatası", err.message, "error");
+            }
+        };
 
-            if (user && pass) {
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
                 currentUser = user;
-                currentUserId = "user_" + user;
-                localStorage.setItem("cuzdan_user", user);
+                currentUserId = user.uid;
 
                 document.getElementById("loginView").classList.add("hidden");
                 document.getElementById("mainApp").classList.remove("hidden");
-                document.getElementById("displayUsername").textContent = currentUser;
-                loadAppData();
-            }
-        }
+                document.getElementById("displayUsername").textContent = user.displayName || user.email || "Google Kullanıcısı";
 
-        function handleLogout() {
-            if (window.google && google.accounts && google.accounts.id) {
-                google.accounts.id.disableAutoSelect();
-            }
-            currentUser = null;
-            currentUserId = "local_user";
-            appData = {};
-            document.getElementById("mainApp").classList.add("hidden");
-            document.getElementById("loginView").classList.remove("hidden");
-            checkAutoFillLogin();
-        }
+                const avatarEl = document.getElementById("userAvatar");
+                const fallbackAvatarEl = document.getElementById("userFallbackAvatar");
+                if (user.photoURL) {
+                    avatarEl.src = user.photoURL;
+                    avatarEl.classList.remove("hidden");
+                    fallbackAvatarEl.classList.add("hidden");
+                } else {
+                    avatarEl.classList.add("hidden");
+                    fallbackAvatarEl.classList.remove("hidden");
+                }
 
-        function loadAppData() {
-            loadLocalAppData();
-        }
-
-        function loadLocalAppData() {
-            const stored = localStorage.getItem(`cuzdan_pro_data_${currentUserId}`);
-            appData = stored ? JSON.parse(stored) : {};
-            if (!stored) {
-                months.forEach((_, idx) => { appData[idx] = { transactions: [], closed: false }; });
-            }
-            updateDashboard();
-            updateReportsTable();
-        }
-
-        function saveAppData() {
-            localStorage.setItem(`cuzdan_pro_data_${currentUserId}`, JSON.stringify(appData));
-        }
-
-        function switchTab(tabName) {
-            const dashboardTab = document.getElementById("tabDashboard");
-            const reportsTab = document.getElementById("tabReports");
-            const navDash = document.getElementById("navDashboard");
-            const navRep = document.getElementById("navReports");
-            const mobNavDash = document.getElementById("mobileNavDashboard");
-            const mobNavRep = document.getElementById("mobileNavReports");
-
-            if (tabName === 'dashboard') {
-                dashboardTab.classList.remove("hidden");
-                reportsTab.classList.add("hidden");
-                navDash.className = "px-5 py-2.5 rounded-xl text-xs font-bold transition bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 flex items-center space-x-2";
-                navRep.className = "px-5 py-2.5 rounded-xl text-xs font-bold transition text-slate-400 hover:text-slate-200 flex items-center space-x-2";
-                mobNavDash.className = "flex-1 py-3 rounded-xl text-xs font-bold text-center bg-indigo-600 text-white shadow";
-                mobNavRep.className = "flex-1 py-3 rounded-xl text-xs font-bold text-center bg-slate-900 text-slate-400 border border-slate-800";
+                initializeMonthsDropdown();
+                await loadUserDataFromFirestore();
+                renderAll();
             } else {
-                dashboardTab.classList.add("hidden");
-                reportsTab.classList.remove("hidden");
-                navRep.className = "px-5 py-2.5 rounded-xl text-xs font-bold transition bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 flex items-center space-x-2";
-                navDash.className = "px-5 py-2.5 rounded-xl text-xs font-bold transition text-slate-400 hover:text-slate-200 flex items-center space-x-2";
-                mobNavRep.className = "flex-1 py-3 rounded-xl text-xs font-bold text-center bg-indigo-600 text-white shadow";
-                mobNavDash.className = "flex-1 py-3 rounded-xl text-xs font-bold text-center bg-slate-900 text-slate-400 border border-slate-800";
-                updateReportsTable();
+                currentUser = null;
+                currentUserId = null;
+                document.getElementById("mainApp").classList.add("hidden");
+                document.getElementById("loginView").classList.remove("hidden");
+            }
+        });
+
+        async function loadUserDataFromFirestore() {
+            if (!currentUserId) return;
+            setSyncIndicator("saving", "Firestore yükleniyor...");
+            try {
+                const userDocRef = doc(db, "wallets", currentUserId);
+                const snap = await getDoc(userDocRef);
+
+                if (snap.exists()) {
+                    const data = snap.data();
+                    appData = data.months || createDefaultYearData();
+                } else {
+                    appData = createDefaultYearData();
+                    await saveUserDataToFirestore();
+                }
+
+                for (let i = 0; i < 12; i++) {
+                    if (!appData[i]) appData[i] = { isClosed: false, transactions: [] };
+                    if (!Array.isArray(appData[i].transactions)) appData[i].transactions = [];
+                }
+                setSyncIndicator("ok", "Firestore Bağlı");
+            } catch (err) {
+                console.error("Firestore okuma hatası:", err);
+                appData = createDefaultYearData();
+                setSyncIndicator("error", "Bağlantı Hatası");
+                showMessage("Veritabanı Hatası", "Firestore verileri okunamadı: " + err.message, "error");
             }
         }
 
-        function changeMonth(monthIdx) {
-            selectedMonthIndex = parseInt(monthIdx);
-            updateDashboard();
+        async function saveUserDataToFirestore() {
+            if (!currentUserId) return;
+            setSyncIndicator("saving", "Kaydediliyor...");
+            try {
+                const userDocRef = doc(db, "wallets", currentUserId);
+                await setDoc(userDocRef, {
+                    userId: currentUserId,
+                    userEmail: currentUser?.email || "",
+                    displayName: currentUser?.displayName || "",
+                    months: appData,
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
+                setSyncIndicator("ok", "Firestore Kaydedildi");
+            } catch (err) {
+                console.error("Firestore kayıt hatası:", err);
+                setSyncIndicator("error", "Kayıt Hatası");
+                showMessage("Kayıt Hatası", "Veriler Firestore'a yazılamadı: " + err.message, "error");
+            }
         }
 
-        function closeCurrentMonth() {
-            if (!appData[selectedMonthIndex]) return;
-            appData[selectedMonthIndex].closed = true;
-            saveAppData();
-            showCustomMessage("Ay Kapatıldı", `${months[selectedMonthIndex]} dönemi kapatıldı.`, "success");
-            if (selectedMonthIndex < 11) selectedMonthIndex += 1;
-            document.getElementById("monthSelector").value = selectedMonthIndex;
-            updateDashboard();
-            updateReportsTable();
-        }
+        window.switchTab = function (tabName) {
+            const navDashboard = document.getElementById("navDashboard");
+            const navReports = document.getElementById("navReports");
+            const mobileDashboard = document.getElementById("mobileNavDashboard");
+            const mobileReports = document.getElementById("mobileNavReports");
 
-        function showCustomMessage(title, text, type = "info") {
-            document.getElementById("messageModalTitle").textContent = title;
-            document.getElementById("messageModalText").textContent = text;
-            const icon = document.getElementById("messageModalIcon");
-            const container = document.getElementById("messageIconContainer");
-            if (type === "success") {
-                icon.className = "fa-solid fa-check";
-                container.className = "w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center text-xl mx-auto mb-4";
+            if (tabName === "dashboard") {
+                document.getElementById("tabDashboard").classList.remove("hidden");
+                document.getElementById("tabReports").classList.add("hidden");
+
+                navDashboard.className = "px-5 py-2.5 rounded-xl text-xs font-bold transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-600/30 flex items-center space-x-2 cursor-pointer";
+                navReports.className = "px-5 py-2.5 rounded-xl text-xs font-bold transition text-slate-400 hover:text-slate-200 flex items-center space-x-2 cursor-pointer";
+                mobileDashboard.className = "flex-1 py-3 rounded-xl text-xs font-bold text-center bg-indigo-600 text-white shadow cursor-pointer";
+                mobileReports.className = "flex-1 py-3 rounded-xl text-xs font-bold text-center bg-slate-900 text-slate-400 border border-slate-800 cursor-pointer";
             } else {
-                icon.className = "fa-solid fa-info";
-                container.className = "w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center text-xl mx-auto mb-4";
+                document.getElementById("tabDashboard").classList.add("hidden");
+                document.getElementById("tabReports").classList.remove("hidden");
+
+                navReports.className = "px-5 py-2.5 rounded-xl text-xs font-bold transition bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-600/30 flex items-center space-x-2 cursor-pointer";
+                navDashboard.className = "px-5 py-2.5 rounded-xl text-xs font-bold transition text-slate-400 hover:text-slate-200 flex items-center space-x-2 cursor-pointer";
+                mobileReports.className = "flex-1 py-3 rounded-xl text-xs font-bold text-center bg-indigo-600 text-white shadow cursor-pointer";
+                mobileDashboard.className = "flex-1 py-3 rounded-xl text-xs font-bold text-center bg-slate-900 text-slate-400 border border-slate-800 cursor-pointer";
+                renderReportsTable();
             }
-            document.getElementById("messageModal").classList.remove("hidden");
-        }
+        };
 
-        function closeMessageModal() { document.getElementById("messageModal").classList.add("hidden"); }
-        function openExpenseModal() { document.getElementById("expenseModal").classList.remove("hidden"); document.getElementById("expenseDate").valueAsDate = new Date(); }
-        function closeExpenseModal() { document.getElementById("expenseModal").classList.add("hidden"); document.getElementById("expenseForm").reset(); }
-        function openIncomeModal() { document.getElementById("incomeModal").classList.remove("hidden"); document.getElementById("incomeDate").valueAsDate = new Date(); }
-        function closeIncomeModal() { document.getElementById("incomeModal").classList.add("hidden"); document.getElementById("incomeForm").reset(); }
+        window.changeMonth = function (monthIndexStr) {
+            selectedMonthIndex = parseInt(monthIndexStr, 10);
+            renderAll();
+        };
 
-        function addTransaction(event, type) {
-            event.preventDefault();
-            const category = document.getElementById(type === 'gider' ? "expenseCategory" : "incomeCategory").value;
-            const amount = parseFloat(document.getElementById(type === 'gider' ? "expenseAmount" : "incomeAmount").value);
-            const note = document.getElementById(type === 'gider' ? "expenseNote" : "incomeNote").value.trim();
-            const date = document.getElementById(type === 'gider' ? "expenseDate" : "incomeDate").value;
+        window.closeCurrentMonth = async function () {
+            const currentMonthData = appData[selectedMonthIndex];
+            if (!currentMonthData) return;
 
-            type === 'gider' ? closeExpenseModal() : closeIncomeModal();
-            const txMonth = new Date(date).getMonth();
-
-            if (!appData[txMonth]) appData[txMonth] = { transactions: [], closed: false };
-            appData[txMonth].transactions.push({ id: Date.now().toString(), type, category, amount, note: note || category, date });
-            saveAppData();
-
-            if (txMonth !== selectedMonthIndex) {
-                selectedMonthIndex = txMonth;
-                document.getElementById("monthSelector").value = selectedMonthIndex;
-            }
-            updateDashboard();
-        }
-
-        function deleteTransaction(id) {
-            appData[selectedMonthIndex].transactions = appData[selectedMonthIndex].transactions.filter(item => item.id !== id);
-            saveAppData();
-            updateDashboard();
-        }
-
-        function updateDashboard() {
-            const monthData = appData[selectedMonthIndex] || { transactions: [], closed: false };
-            const transactions = monthData.transactions;
-            const isClosed = monthData.closed;
-
-            const statusBadge = document.getElementById("monthStatusBadge");
-            const closeBtn = document.getElementById("closeMonthBtn");
-
-            if (isClosed) {
-                statusBadge.className = "px-3 py-1 rounded-xl text-[11px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20";
-                statusBadge.innerHTML = `<i class="fa-solid fa-lock mr-1 text-[9px]"></i> Kapatıldı`;
-                closeBtn.disabled = true;
-            } else {
-                statusBadge.className = "px-3 py-1 rounded-xl text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
-                statusBadge.innerHTML = `<i class="fa-solid fa-circle-check mr-1 text-[9px]"></i> Açık`;
-                closeBtn.disabled = false;
-            }
-
-            let totalIncome = 0, totalExpense = 0;
-            const tbody = document.getElementById("transactionsTableBody");
-            tbody.innerHTML = "";
-            const emptyDiv = document.getElementById("emptyTransactions");
-
-            if (transactions.length === 0) {
-                emptyDiv.classList.remove("hidden");
-            } else {
-                emptyDiv.classList.add("hidden");
-                transactions.sort((a, b) => new Date(b.date) - new Date(a.date));
-                transactions.forEach(tx => {
-                    if (tx.type === 'gelir') totalIncome += tx.amount;
-                    else totalExpense += tx.amount;
-
-                    const tr = document.createElement("tr");
-                    tr.className = "hover:bg-slate-800/40 transition border-b border-slate-800/50";
-                    tr.innerHTML = `
-                        <td class="py-3.5 px-3">
-                            <div class="flex items-center space-x-3.5">
-                                <span class="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-xs flex-shrink-0 text-slate-300">
-                                    <i class="fa-solid fa-tag"></i>
-                                </span>
-                                <div>
-                                    <div class="font-bold text-slate-200 text-xs">${tx.category}</div>
-                                    <div class="text-[11px] text-slate-400">${tx.note}</div>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="py-3.5 px-3">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold ${tx.type === 'gelir' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'}">
-                                ${tx.type === 'gelir' ? 'Gelir' : 'Gider'}
-                            </span>
-                        </td>
-                        <td class="py-3.5 px-3 font-bold text-xs ${tx.type === 'gelir' ? 'text-emerald-400' : 'text-slate-200'}">
-                            ${tx.type === 'gelir' ? '+' : '-'}${tx.amount.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺
-                        </td>
-                        <td class="py-3.5 px-3 text-[11px] text-slate-400">${tx.date}</td>
-                        <td class="py-3.5 px-3 text-right">
-                            <button onclick="deleteTransaction('${tx.id}')" class="w-8 h-8 rounded-xl bg-slate-900 hover:bg-rose-500/20 text-slate-400 transition inline-flex items-center justify-center border border-slate-800 cursor-pointer">
-                                <i class="fa-solid fa-trash-can text-[10px]"></i>
-                            </button>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            }
-
-            document.getElementById("totalIncomeText").textContent = totalIncome.toLocaleString('tr-TR', {minimumFractionDigits: 2}) + " ₺";
-            document.getElementById("totalExpenseText").textContent = totalExpense.toLocaleString('tr-TR', {minimumFractionDigits: 2}) + " ₺";
-            const balance = totalIncome - totalExpense;
-            const balanceText = document.getElementById("balanceText");
-            balanceText.textContent = balance.toLocaleString('tr-TR', {minimumFractionDigits: 2}) + " ₺";
-            balanceText.className = balance >= 0 ? "text-3xl font-extrabold tracking-tight text-indigo-400" : "text-3xl font-extrabold tracking-tight text-rose-400";
-            document.getElementById("currentMonthTitle").textContent = `${months[selectedMonthIndex]} dönemi toplam ${transactions.length} kayıt`;
-            updateChart(transactions);
-        }
-
-        function updateChart(transactions) {
-            const ctx = document.getElementById("expenseChart").getContext("2d");
-            const noDataMsg = document.getElementById("noDataMessage");
-            const expenses = transactions.filter(t => t.type === 'gider');
-            
-            if (expenses.length === 0) {
-                noDataMsg.classList.remove("hidden");
-                if (expenseChartInstance) { expenseChartInstance.destroy(); expenseChartInstance = null; }
+            if (currentMonthData.isClosed) {
+                showMessage("Bilgilendirme", `${months[selectedMonthIndex]} ayı zaten kapalı.`, "info");
                 return;
             }
-            noDataMsg.classList.add("hidden");
 
-            const categoryTotals = {};
-            expenses.forEach(t => { categoryTotals[t.category] = (categoryTotals[t.category] || 0) + t.amount; });
+            currentMonthData.isClosed = true;
+            await saveUserDataToFirestore();
 
-            if (expenseChartInstance) {
-                expenseChartInstance.data.labels = Object.keys(categoryTotals);
-                expenseChartInstance.data.datasets[0].data = Object.values(categoryTotals);
-                expenseChartInstance.update();
-            } else {
-                expenseChartInstance = new Chart(ctx, {
-                    type: 'doughnut',
-                    data: {
-                        labels: Object.keys(categoryTotals),
-                        datasets: [{ data: Object.values(categoryTotals), backgroundColor: ['#f59e0b', '#10b981', '#a855f7', '#3b82f6', '#f43f5e', '#14b8a6', '#64748b'], borderWidth: 0 }]
-                    },
-                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', font: { size: 11 } } } }, cutout: '75%' }
-                });
-            }
+            const nextMonth = (selectedMonthIndex + 1) % 12;
+            selectedMonthIndex = nextMonth;
+            document.getElementById("monthSelector").value = nextMonth;
+
+            showMessage("Ay Kapatıldı", `${months[(nextMonth + 11) % 12]} dönemi kapatıldı ve ${months[nextMonth]} dönemine geçildi.`, "success");
+            renderAll();
+        };
+
+        function getTodayISO() {
+            return new Date().toISOString().split("T")[0];
         }
 
-        function updateReportsTable() {
-            const tbody = document.getElementById("reportsTableBody");
+        window.openExpenseModal = function () {
+            if (appData[selectedMonthIndex]?.isClosed) {
+                showMessage("Uyarı", "Bu dönem kapatılmış. Yeni kayıt eklemek için açık bir ay seçmelisin.", "warning");
+                return;
+            }
+            document.getElementById("expenseForm").reset();
+            document.getElementById("expenseDate").value = getTodayISO();
+            document.getElementById("expenseModal").classList.remove("hidden");
+        };
+
+        window.closeExpenseModal = function () {
+            document.getElementById("expenseModal").classList.add("hidden");
+        };
+
+        window.openIncomeModal = function () {
+            if (appData[selectedMonthIndex]?.isClosed) {
+                showMessage("Uyarı", "Bu dönem kapatılmış. Yeni kayıt eklemek için açık bir ay seçmelisin.", "warning");
+                return;
+            }
+            document.getElementById("incomeForm").reset();
+            document.getElementById("incomeDate").value = getTodayISO();
+            document.getElementById("incomeModal").classList.remove("hidden");
+        };
+
+        window.closeIncomeModal = function () {
+            document.getElementById("incomeModal").classList.add("hidden");
+        };
+
+        window.addTransaction = async function (event, type) {
+            event.preventDefault();
+            if (!currentUserId) {
+                showMessage("Uyarı", "Önce Google ile giriş yapmalısın.", "warning");
+                return;
+            }
+
+            const monthData = appData[selectedMonthIndex];
+            if (monthData.isClosed) {
+                showMessage("Uyarı", "Kapalı döneme işlem eklenemez.", "warning");
+                return;
+            }
+
+            const isExpense = type === "gider";
+            const category = document.getElementById(isExpense ? "expenseCategory" : "incomeCategory").value;
+            const amount = parseFloat(document.getElementById(isExpense ? "expenseAmount" : "incomeAmount").value);
+            const note = document.getElementById(isExpense ? "expenseNote" : "incomeNote").value.trim() || category;
+            const date = document.getElementById(isExpense ? "expenseDate" : "incomeDate").value;
+
+            if (isNaN(amount) || amount <= 0) {
+                showMessage("Hata", "Geçerli bir sayısal değer gir.", "error");
+                return;
+            }
+
+            const newItem = {
+                id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+                type,
+                category,
+                amount,
+                note,
+                date
+            };
+
+            monthData.transactions.unshift(newItem);
+            await saveUserDataToFirestore();
+
+            if (isExpense) closeExpenseModal();
+            else closeIncomeModal();
+
+            renderAll();
+        };
+
+        window.deleteTransaction = async function (txId) {
+            const monthData = appData[selectedMonthIndex];
+            if (!monthData || monthData.isClosed) return;
+
+            monthData.transactions = monthData.transactions.filter((t) => t.id !== txId);
+            await saveUserDataToFirestore();
+            renderAll();
+        };
+
+        function formatNumber(val) {
+            return Number(val || 0).toLocaleString("tr-TR", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function renderAll() {
+            const monthData = appData[selectedMonthIndex] || { isClosed: false, transactions: [] };
+            const txs = monthData.transactions || [];
+
+            const totalIncome = txs.filter((t) => t.type === "gelir").reduce((acc, t) => acc + Number(t.amount || 0), 0);
+            const totalExpense = txs.filter((t) => t.type === "gider").reduce((acc, t) => acc + Number(t.amount || 0), 0);
+            const balance = totalIncome - totalExpense;
+
+            document.getElementById("totalIncomeText").textContent = formatNumber(totalIncome);
+            document.getElementById("totalExpenseText").textContent = formatNumber(totalExpense);
+            document.getElementById("balanceText").textContent = formatNumber(balance);
+            document.getElementById("currentMonthTitle").textContent = `${months[selectedMonthIndex]} dönemi kayıt listesi`;
+
+            const badge = document.getElementById("monthStatusBadge");
+            const closeBtn = document.getElementById("closeMonthBtn");
+            if (monthData.isClosed) {
+                badge.className = "px-3 py-1 rounded-xl text-[11px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20";
+                badge.innerHTML = '<i class="fa-solid fa-lock mr-1 text-[9px]"></i> Kapalı';
+                closeBtn.disabled = true;
+                closeBtn.classList.add("opacity-50", "cursor-not-allowed");
+            } else {
+                badge.className = "px-3 py-1 rounded-xl text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+                badge.innerHTML = '<i class="fa-solid fa-circle-check mr-1 text-[9px]"></i> Açık';
+                closeBtn.disabled = false;
+                closeBtn.classList.remove("opacity-50", "cursor-not-allowed");
+            }
+
+            renderTransactionsTable(txs, monthData.isClosed);
+            renderExpenseChart(txs);
+            renderReportsTable();
+        }
+
+        function renderTransactionsTable(txs, isClosed) {
+            const tbody = document.getElementById("transactionsTableBody");
+            const emptyEl = document.getElementById("emptyTransactions");
             tbody.innerHTML = "";
-            months.forEach((monthName, idx) => {
-                const monthData = appData[idx] || { transactions: [], closed: false };
-                let inc = 0, exp = 0;
-                monthData.transactions.forEach(t => { if (t.type === 'gelir') inc += t.amount; else exp += t.amount; });
-                const bal = inc - exp;
+
+            if (!txs.length) {
+                emptyEl.classList.remove("hidden");
+                return;
+            }
+            emptyEl.classList.add("hidden");
+
+            txs.forEach((tx) => {
+                const isExpense = tx.type === "gider";
                 const tr = document.createElement("tr");
-                tr.className = "hover:bg-slate-800/40 transition border-b border-slate-800/50";
+                tr.className = "hover:bg-slate-800/30 transition";
                 tr.innerHTML = `
-                    <td class="py-4 px-4 font-extrabold text-slate-200 text-xs">${monthName} ${idx === selectedMonthIndex ? '(Aktif)' : ''}</td>
-                    <td class="py-4 px-4 font-bold text-xs text-emerald-400">+${inc.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</td>
-                    <td class="py-4 px-4 font-bold text-xs text-rose-400">-${exp.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</td>
-                    <td class="py-4 px-4 font-extrabold text-xs ${bal >= 0 ? 'text-indigo-400' : 'text-rose-400'}">${bal.toLocaleString('tr-TR', {minimumFractionDigits: 2})} ₺</td>
-                    <td class="py-4 px-4 text-right"><span class="text-xs ${monthData.closed ? 'text-amber-400' : 'text-emerald-400'}">${monthData.closed ? 'Kapatıldı' : 'Aktif'}</span></td>
+                    <td class="py-3.5 px-3">
+                        <div class="font-bold text-slate-100 text-xs">${escapeHtml(tx.category)}</div>
+                        <div class="text-[11px] text-slate-400">${escapeHtml(tx.note || "")}</div>
+                    </td>
+                    <td class="py-3.5 px-3">
+                        <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${isExpense ? "bg-rose-500/10 text-rose-400 border border-rose-500/20" : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"}">
+                            ${isExpense ? "Gider" : "Gelir"}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-3 font-extrabold text-xs ${isExpense ? "text-rose-400" : "text-emerald-400"}">
+                        ${isExpense ? "-" : "+"}${formatNumber(tx.amount)}
+                    </td>
+                    <td class="py-3.5 px-3 text-xs text-slate-400">${escapeHtml(tx.date || "")}</td>
+                    <td class="py-3.5 px-3 text-right">
+                        ${isClosed
+                            ? '<span class="text-[10px] text-slate-500">Kilitli</span>'
+                            : `<button onclick="deleteTransaction('${tx.id}')" class="text-slate-400 hover:text-rose-400 transition cursor-pointer" title="Sil"><i class="fa-solid fa-trash-can text-xs"></i></button>`
+                        }
+                    </td>
                 `;
                 tbody.appendChild(tr);
             });
+        }
+
+        function renderExpenseChart(txs) {
+            const canvas = document.getElementById("expenseChart");
+            const noDataEl = document.getElementById("noDataMessage");
+            const expenseTxs = txs.filter((t) => t.type === "gider");
+
+            const categoryTotals = {};
+            expenseTxs.forEach((t) => {
+                categoryTotals[t.category] = (categoryTotals[t.category] || 0) + Number(t.amount || 0);
+            });
+
+            const labels = Object.keys(categoryTotals);
+            const values = Object.values(categoryTotals);
+
+            if (expenseChartInstance) {
+                expenseChartInstance.destroy();
+                expenseChartInstance = null;
+            }
+
+            if (!labels.length) {
+                noDataEl.classList.remove("hidden");
+                return;
+            }
+            noDataEl.classList.add("hidden");
+
+            expenseChartInstance = new Chart(canvas, {
+                type: "doughnut",
+                data: {
+                    labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: ["#f43f5e", "#a855f7", "#6366f1", "#06b6d4", "#f59e0b", "#10b981", "#64748b"],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: "bottom",
+                            labels: { color: "#cbd5e1", font: { size: 11, family: "Outfit" } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderReportsTable() {
+            const tbody = document.getElementById("reportsTableBody");
+            if (!tbody) return;
+            tbody.innerHTML = "";
+
+            months.forEach((m, index) => {
+                const mData = appData[index] || { isClosed: false, transactions: [] };
+                const txs = mData.transactions || [];
+                const inc = txs.filter((t) => t.type === "gelir").reduce((s, t) => s + Number(t.amount || 0), 0);
+                const exp = txs.filter((t) => t.type === "gider").reduce((s, t) => s + Number(t.amount || 0), 0);
+                const bal = inc - exp;
+
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-800/30 transition";
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 font-bold text-slate-200">${m}</td>
+                    <td class="py-3.5 px-4 text-emerald-400 font-semibold">${formatNumber(inc)}</td>
+                    <td class="py-3.5 px-4 text-rose-400 font-semibold">${formatNumber(exp)}</td>
+                    <td class="py-3.5 px-4 text-indigo-400 font-bold">${formatNumber(bal)}</td>
+                    <td class="py-3.5 px-4 text-right">
+                        <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${mData.isClosed ? "bg-rose-500/10 text-rose-400" : "bg-emerald-500/10 text-emerald-400"}">
+                            ${mData.isClosed ? "Kapalı" : "Açık"}
+                        </span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        window.showMessage = function (title, text, type = "info") {
+            document.getElementById("messageModalTitle").textContent = title;
+            document.getElementById("messageModalText").textContent = text;
+            const iconEl = document.getElementById("messageModalIcon");
+            iconEl.className = "fa-solid " + (type === "error" ? "fa-circle-exclamation text-rose-400" : type === "success" ? "fa-circle-check text-emerald-400" : "fa-info text-indigo-400");
+            document.getElementById("messageModal").classList.remove("hidden");
+        };
+
+        window.closeMessageModal = function () {
+            document.getElementById("messageModal").classList.add("hidden");
+        };
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, (m) => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[m]));
         }
     </script>
 </body>
